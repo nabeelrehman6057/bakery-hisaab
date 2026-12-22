@@ -14,7 +14,12 @@ jobs:
           cp pubspec.yaml app/
           cp lib/main.dart app/lib/
           rm -rf app/test
-          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/><application#' app/android/app/src/main/AndroidManifest.xml
+          M=app/android/app/src/main/AndroidManifest.xml
+          sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/><application#' $M
+          sed -i 's#android:label="[^"]*"#android:label="Bakery Hisaab"#' $M
+          for s in mdpi:48 hdpi:72 xhdpi:96 xxhdpi:144 xxxhdpi:192; do
+            convert icon.png -resize ${s#*:}x${s#*:} app/android/app/src/main/res/mipmap-${s%:*}/ic_launcher.png
+          done
           echo 'allprojects { tasks.configureEach { if (name.startsWith("lintVital")) { enabled = false } } }' >> app/android/build.gradle.kts
           cd app && flutter build apk --release
       - uses: actions/upload-artifact@v4
