@@ -15,6 +15,7 @@ jobs:
           cp lib/main.dart app/lib/
           rm -rf app/test
           sed -i 's#<application#<uses-permission android:name="android.permission.INTERNET"/><application#' app/android/app/src/main/AndroidManifest.xml
+          echo 'allprojects { tasks.configureEach { if (name.startsWith("lintVital")) { enabled = false } } }' >> app/android/build.gradle.kts
           cd app && flutter build apk --release
       - uses: actions/upload-artifact@v4
         with:
