@@ -6,9 +6,9 @@ environment:
 dependencies:
   flutter:
     sdk: flutter
-  shared_preferences: any
+  webview_flutter: any
+  webview_flutter_android: any
   image_picker: any
-  pdf: any
   printing: any
 flutter:
   uses-material-design: true
